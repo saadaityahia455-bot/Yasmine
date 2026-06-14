@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Jasmine — A Letter in Light</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@1,400;1,700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ink: #0f0e0c;
+    --cream: #faf7f2;
+    --blush: #e8c4b0;
+    --rose: #c9727a;
+    --dusk: #7b6fa0;
+    --gold: #c9a84c;
+    --mist: #d6cfe8;
+    --deep: #1a1625;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    color: var(--cream);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--rose);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease, opacity 0.3s;
+    mix-blend-mode: screen;
+  }
+  .cursor-trail {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,114,122,0.4);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.4s ease, opacity 0.4s;
+  }
+
+  /* STARS CANVAS */
+  #stars-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* SECTIONS */
+  section { position: relative; z-index: 1; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,114,122,0.18) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse-glow 4s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes pulse-glow {
+    0%, 100% { transform: translate(-50%,-50%) scale(1); opacity: 0.7; }
+    50% { transform: translate(-50%,-50%) scale(1.15); opacity: 1; }
+  }
+
+  .hero-eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fade-up 1s ease 0.3s forwards;
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(5rem, 18vw, 14rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 0.85;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, var(--cream) 0%, var(--blush) 40%, var(--rose) 70%, var(--dusk) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0;
+    animation: fade-up 1.2s ease 0.6s forwards;
+    position: relative;
+  }
+
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    font-weight: 300;
+    color: rgba(250,247,242,0.6);
+    margin-top: 2rem;
+    font-style: italic;
+    opacity: 0;
+    animation: fade-up 1s ease 1s forwards;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fade-up 1s ease 2s forwards;
+  }
+  .scroll-hint span {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(250,247,242,0.35);
+  }
+  .scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--rose), transparent);
+    animation: scroll-pulse 2s ease-in-out infinite;
+  }
+  @keyframes scroll-pulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.1); }
+  }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── ENVELOPE SECTION ─── */
+  #envelope-section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem;
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 3rem;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+  }
+  .section-label.visible { opacity: 1; }
+
+  .envelope-wrap {
+    perspective: 1200px;
+    cursor: pointer;
+    margin-bottom: 3rem;
+  }
+
+  .envelope {
+    width: min(420px, 90vw);
+    height: 280px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .envelope-body {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, #2a2035, #1e1a2e);
+    border: 1px solid rgba(201,114,122,0.25);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .envelope-body::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 50%;
+    background: linear-gradient(to top, rgba(201,114,122,0.06), transparent);
+  }
+
+  .envelope-flap {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 0;
+    border-left: calc(min(420px, 90vw) / 2) solid transparent;
+    border-right: calc(min(420px, 90vw) / 2) solid transparent;
+    border-top: 140px solid #2a2035;
+    transform-origin: top center;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 3;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+  }
+
+  .envelope-flap::after {
+    content: '';
+    position: absolute;
+    top: -140px; left: calc(-1 * min(420px, 90vw) / 2);
+    width: 0;
+    height: 0;
+    border-left: calc(min(420px, 90vw) / 2) solid transparent;
+    border-right: calc(min(420px, 90vw) / 2) solid transparent;
+    border-top: 140px solid rgba(201,114,122,0.08);
+  }
+
+  .envelope-left {
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0;
+    border-bottom: 140px solid #231e32;
+    border-right: calc(min(420px, 90vw) / 2) solid transparent;
+  }
+  .envelope-right {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 0;
+    border-bottom: 140px solid #1e1a2e;
+    border-left: calc(min(420px, 90vw) / 2) solid transparent;
+  }
+
+  .envelope-seal {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--rose), var(--dusk));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    z-index: 4;
+    box-shadow: 0 0 0 3px rgba(201,114,122,0.3), 0 0 30px rgba(201,114,122,0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .envelope-wrap:hover .envelope-seal {
+    transform: translate(-50%, -50%) scale(1.1);
+    box-shadow: 0 0 0 4px rgba(201,114,122,0.4), 0 0 50px rgba(201,114,122,0.4);
+  }
+
+  .envelope.opened .envelope-flap {
+    transform: rotateX(-180deg);
+  }
+
+  .letter-peek {
+    position: absolute;
+    top: 20px; left: 50%;
+    transform: translateX(-50%) translateY(0);
+    width: 85%;
+    height: 200px;
+    background: var(--cream);
+    border-radius: 2px;
+    z-index: 2;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.5s;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .letter-peek-inner {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    color: var(--ink);
+    text-align: center;
+    padding: 1rem;
+    font-style: italic;
+    line-height: 1.6;
+    opacity: 0;
+    transition: opacity 0.5s ease 1.2s;
+  }
+
+  .envelope.opened .letter-peek {
+    transform: translateX(-50%) translateY(-160px);
+  }
+  .envelope.opened .letter-peek-inner { opacity: 1; }
+
+  .open-hint {
+    font-size: 12px;
+    color: rgba(250,247,242,0.4);
+    letter-spacing: 0.15em;
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    transition: opacity 0.5s;
+  }
+  .open-hint.hidden { opacity: 0; }
+
+  /* ─── LETTER SECTION ─── */
+  #letter-section {
+    padding: 6rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .letter-paper {
+    width: min(680px, 95vw);
+    background: var(--cream);
+    color: var(--ink);
+    border-radius: 2px;
+    padding: clamp(2.5rem, 6vw, 5rem);
+    position: relative;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,114,122,0.1);
+    opacity: 0;
+    transform: translateY(60px);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+  .letter-paper.visible { opacity: 1; transform: translateY(0); }
+
+  .letter-paper::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 4rem;
+    width: 1px; height: 100%;
+    background: rgba(201,114,122,0.2);
+  }
+
+  .letter-date {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: rgba(15,14,12,0.4);
+    text-transform: uppercase;
+    margin-bottom: 2.5rem;
+    padding-left: 5rem;
+  }
+
+  .letter-salutation {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 2rem;
+    padding-left: 5rem;
+    line-height: 1.3;
+  }
+
+  .letter-body-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 1.8vw, 1.15rem);
+    line-height: 1.9;
+    color: rgba(15,14,12,0.82);
+    padding-left: 5rem;
+  }
+
+  .letter-body-text p { margin-bottom: 1.4rem; }
+
+  .letter-highlight {
+    font-style: italic;
+    color: var(--rose);
+    font-weight: 600;
+  }
+
+  .letter-sign {
+    margin-top: 2.5rem;
+    padding-left: 5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-style: italic;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .letter-ps {
+    margin-top: 1.5rem;
+    padding-left: 5rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+    font-style: italic;
+    color: rgba(15,14,12,0.5);
+    line-height: 1.7;
+  }
+
+  /* ─── PETALS / PARTICLES ─── */
+  .petal {
+    position: fixed;
+    pointer-events: none;
+    z-index: 0;
+    font-size: 16px;
+    animation: fall linear forwards;
+    opacity: 0.7;
+  }
+  @keyframes fall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 0.8; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ─── SORRY CARDS ─── */
+  #reasons-section {
+    padding: 6rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--cream);
+    text-align: center;
+    margin-bottom: 4rem;
+    opacity: 0;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    transform: translateY(20px);
+  }
+  .section-title.visible { opacity: 1; transform: translateY(0); }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    width: min(900px, 95vw);
+  }
+
+  .sorry-card {
+    background: linear-gradient(145deg, rgba(42,32,53,0.8), rgba(30,26,46,0.9));
+    border: 1px solid rgba(201,114,122,0.15);
+    border-radius: 12px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.4,0,0.2,1), border-color 0.3s, box-shadow 0.3s;
+    opacity: 0;
+    transform: translateY(30px);
+    backdrop-filter: blur(10px);
+  }
+
+  .sorry-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .sorry-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(201,114,122,0.12) 0%, transparent 65%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+
+  .sorry-card:hover::before { opacity: 1; }
+  .sorry-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(201,114,122,0.4);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 0 1px rgba(201,114,122,0.2);
+  }
+
+  .card-icon {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--blush);
+    margin-bottom: 0.6rem;
+  }
+
+  .card-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    color: rgba(250,247,242,0.55);
+    line-height: 1.7;
+  }
+
+  .card-number {
+    position: absolute;
+    top: 1.2rem; right: 1.5rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-style: italic;
+    color: rgba(201,114,122,0.08);
+    font-weight: 300;
+    line-height: 1;
+  }
+
+  /* ─── PROMISE SECTION ─── */
+  #promise-section {
+    padding: 6rem 2rem 4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .promise-orb {
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, var(--rose), var(--dusk) 60%, var(--deep));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    margin-bottom: 3rem;
+    box-shadow:
+      0 0 0 20px rgba(201,114,122,0.05),
+      0 0 0 40px rgba(201,114,122,0.03),
+      0 0 80px rgba(201,114,122,0.25);
+    animation: orb-float 5s ease-in-out infinite;
+    cursor: pointer;
+    transition: transform 0.3s;
+    opacity: 0;
+    transition: opacity 1s ease, transform 0.3s ease;
+  }
+  .promise-orb.visible { opacity: 1; }
+  .promise-orb:hover { transform: scale(1.06); }
+
+  @keyframes orb-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+
+  .promise-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.5rem, 4vw, 2.6rem);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--cream);
+    max-width: 560px;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    transition: opacity 1s ease 0.3s, transform 1s ease 0.3s;
+    transform: translateY(20px);
+  }
+  .promise-text.visible { opacity: 1; transform: translateY(0); }
+
+  .promise-sub {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    color: rgba(250,247,242,0.4);
+    letter-spacing: 0.1em;
+    max-width: 400px;
+    line-height: 1.8;
+    opacity: 0;
+    transition: opacity 1s ease 0.6s;
+  }
+  .promise-sub.visible { opacity: 1; }
+
+  /* ─── FORGIVE BUTTON ─── */
+  #forgive-section {
+    padding: 4rem 2rem 8rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .forgive-btn {
+    position: relative;
+    padding: 1.2rem 4rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--cream);
+    background: transparent;
+    border: 1px solid rgba(201,114,122,0.5);
+    border-radius: 60px;
+    cursor: pointer;
+    letter-spacing: 0.08em;
+    transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 1s ease, all 0.4s;
+  }
+  .forgive-btn.visible { opacity: 1; }
+
+  .forgive-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--rose), var(--dusk));
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .forgive-btn:hover::before { opacity: 1; }
+  .forgive-btn:hover {
+    border-color: transparent;
+    box-shadow: 0 0 40px rgba(201,114,122,0.4);
+    transform: scale(1.05);
+  }
+  .forgive-btn span { position: relative; z-index: 1; }
+
+  .not-yet-btn {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+    font-style: italic;
+    color: rgba(250,247,242,0.25);
+    background: none;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: color 0.3s;
+    opacity: 0;
+    transition: opacity 1s ease 0.3s, color 0.3s;
+  }
+  .not-yet-btn.visible { opacity: 1; }
+  .not-yet-btn:hover { color: rgba(250,247,242,0.5); }
+
+  /* ─── CELEBRATION ─── */
+  #celebration {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(26,22,37,0.95);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    backdrop-filter: blur(10px);
+  }
+  #celebration.active { display: flex; }
+
+  .celebration-emoji {
+    font-size: 5rem;
+    margin-bottom: 2rem;
+    animation: bounce 0.6s ease infinite alternate;
+  }
+  @keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-15px); }
+  }
+
+  .celebration-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 10vw, 7rem);
+    font-style: italic;
+    font-weight: 300;
+    background: linear-gradient(135deg, var(--cream), var(--blush), var(--rose));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1.5rem;
+    line-height: 1;
+  }
+
+  .celebration-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    font-style: italic;
+    color: rgba(250,247,242,0.7);
+    max-width: 500px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+
+  .close-celebration {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(250,247,242,0.35);
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.3s;
+  }
+  .close-celebration:hover { color: rgba(250,247,242,0.7); }
+
+  /* ─── NOT YET ─── */
+  #not-yet-screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(26,22,37,0.97);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    backdrop-filter: blur(10px);
+  }
+  #not-yet-screen.active { display: flex; }
+
+  .not-yet-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 6vw, 4rem);
+    font-style: italic;
+    color: var(--cream);
+    margin-bottom: 1rem;
+  }
+
+  .not-yet-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    font-style: italic;
+    color: rgba(250,247,242,0.55);
+    max-width: 420px;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
+
+  .back-btn {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--rose);
+    background: none;
+    border: 1px solid rgba(201,114,122,0.3);
+    padding: 0.8rem 2rem;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .back-btn:hover {
+    background: rgba(201,114,122,0.1);
+    border-color: rgba(201,114,122,0.6);
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    width: min(400px, 80vw);
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(201,114,122,0.3), transparent);
+    margin: 2rem auto;
+  }
+
+  /* REDUCED MOTION */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+
+  /* MOBILE */
+  @media (max-width: 600px) {
+    .letter-paper::before { display: none; }
+    .letter-date, .letter-salutation, .letter-body-text, .letter-sign, .letter-ps { padding-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="stars-canvas"></canvas>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursor-trail"></div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <p class="hero-eyebrow">A letter written in the space between stars</p>
+  <h1 class="hero-name">Yasmine</h1>
+  <p class="hero-sub">Some silences carry more than words ever could —<br>but this one has gone on long enough.</p>
+  <div class="scroll-hint">
+    <span>keep reading</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ENVELOPE -->
+<section id="envelope-section">
+  <p class="section-label" id="envelope-label">There's something waiting for you</p>
+  <div class="envelope-wrap" id="envelope-wrap" onclick="openEnvelope()">
+    <div class="envelope" id="envelope">
+      <div class="envelope-body"></div>
+      <div class="envelope-left"></div>
+      <div class="envelope-right"></div>
+      <div class="envelope-flap"></div>
+      <div class="letter-peek">
+        <div class="letter-peek-inner">
+          "Dear Yasmine,<br>I owe you an apology<br>worth reading slowly…"
+        </div>
+      </div>
+      <div class="envelope-seal">🌸</div>
+    </div>
+  </div>
+  <p class="open-hint" id="open-hint">tap the envelope to open</p>
+</section>
+
+<!-- LETTER -->
+<section id="letter-section">
+  <div class="letter-paper" id="letter-paper">
+    <p class="letter-date">June 2026 — written with intention</p>
+
+    <p class="letter-salutation">Dear Yasmine,</p>
+
+    <div class="letter-body-text">
+      <p>I owe you an apology. A real one — not the kind tucked at the bottom of a message like a footnote nobody reads. One with weight in it. One that knows it costs something to be late and doesn't pretend otherwise.</p>
+
+      <p>The past few weeks arrived like they'd been planning this — projects stacking, deadlines collapsing into each other, exams designed to test not just knowledge but the structural integrity of a person's will to continue existing. I was <span class="letter-highlight">present everywhere except where I wanted to be</span> — in this conversation, with you.</p>
+
+      <p>But here is what I need you to know: I kept opening your letters. Reading them again in the small hours. Starting replies and stopping — not from forgetting, but from caring too much to send you something less than what you deserve. You wrote me something layered and honest and brave. I refused to answer it with a tired, half-assembled version of myself.</p>
+
+      <p>So I waited. Until I could sit down as a complete human being — both brain hemispheres operational, coffee at an acceptable level, Sebastian the Semicolon behaving — and write you something <span class="letter-highlight">worthy of the person who reads the feeling behind the words.</span></p>
+
+      <p>You told me I was human before I was an engineer. That sentence has been on my desk ever since. I look at it every morning before I open a single terminal. It's become the most important line of code I own — and it doesn't compile into anything. It just sits there and reminds me.</p>
+
+      <p>The silence wasn't indifference, Yasmine. It was the opposite of indifference. It was someone who took your words seriously enough to make the reply worthy of them.</p>
+
+      <p>I hope you can feel the difference.</p>
+    </div>
+
+    <div class="letter-sign">
+      Warmly, always —<br>Saad
+    </div>
+
+    <div class="letter-ps">
+      P.S. Frank the Printer is also sorry. He blinked his light three times in what I can only interpret as Morse code for "please forgive us both."
+    </div>
+  </div>
+</section>
+
+<!-- REASONS -->
+<section id="reasons-section">
+  <h2 class="section-title" id="reasons-title">Why the silence happened</h2>
+  <div class="cards-grid">
+    <div class="sorry-card" data-delay="0">
+      <div class="card-number">01</div>
+      <span class="card-icon">📚</span>
+      <div class="card-title">Three projects at once</div>
+      <div class="card-text">Not an excuse — just the truth. Three deadlines landed in the same week like they'd coordinated the attack. I survived. Barely. With questionable posture and a loyalty to caffeine that borders on religion.</div>
+    </div>
+    <div class="sorry-card" data-delay="100">
+      <div class="card-number">02</div>
+      <span class="card-icon">📝</span>
+      <div class="card-title">Two exams that forgot to be fair</div>
+      <div class="card-text">The kind that make you stare at a question and wonder if you're in the right major, the right university, or the right dimension entirely. I passed. The exams are not sorry. I am.</div>
+    </div>
+    <div class="sorry-card" data-delay="200">
+      <div class="card-number">03</div>
+      <span class="card-icon">🫂</span>
+      <div class="card-title">I refused to send you less</div>
+      <div class="card-text">I started replies. I stopped them. Because you wrote me something real, and a tired, half-assembled Saad at midnight was not the person who should answer it. You deserved the full version.</div>
+    </div>
+    <div class="sorry-card" data-delay="300">
+      <div class="card-number">04</div>
+      <span class="card-icon">🌙</span>
+      <div class="card-title">The 3 AM notebooks kept filling</div>
+      <div class="card-text">All those late nights — I kept writing things I wanted to tell you. "That's for the letter." "Yasmine would understand this." The letter existed in pieces before it existed in words.</div>
+    </div>
+    <div class="sorry-card" data-delay="400">
+      <div class="card-number">05</div>
+      <span class="card-icon">💌</span>
+      <div class="card-title">Your words stayed with me</div>
+      <div class="card-text">"You are human before you are an engineer." I read that sentence every single day since you sent it. It's on my desk. It's the most important line of code I own — and it doesn't even compile.</div>
+    </div>
+    <div class="sorry-card" data-delay="500">
+      <div class="card-number">06</div>
+      <span class="card-icon">🌸</span>
+      <div class="card-title">You deserved something worthy</div>
+      <div class="card-text">Not a rushed paragraph. Not a half-apology. Not a message that sounds like it was written between two bug fixes at midnight. You deserved this. The full version. With all of me present.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMISE -->
+<section id="promise-section">
+  <div class="promise-orb" id="promise-orb" onclick="spawnPetals()">🌸</div>
+  <p class="promise-text" id="promise-text">I promise — the next letter will not make you wait.</p>
+  <p class="promise-sub" id="promise-sub">And every letter after that will arrive carrying the full weight of everything I wanted to say, written by someone who's learning — slowly, imperfectly, genuinely — that being human matters more than being on time.</p>
+</section>
+
+<div class="divider"></div>
+
+<!-- FORGIVE -->
+<section id="forgive-section">
+  <h2 class="section-title" id="forgive-title" style="margin-bottom: 2rem;">So, Yasmine…</h2>
+  <button class="forgive-btn" id="forgive-btn" onclick="celebrate()">
+    <span>Yes, I forgive you, Saad ✨</span>
+  </button>
+  <button class="not-yet-btn" id="not-yet-btn" onclick="notYet()">
+    not yet… make me feel it more
+  </button>
+</section>
+
+<!-- CELEBRATION -->
+<div id="celebration">
+  <div class="celebration-emoji">🌸</div>
+  <h2 class="celebration-title">Thank you,<br>Yasmine</h2>
+  <p class="celebration-text">You forgave someone who was trying to give you his best words. That says everything about the kind of person you are — and nothing about how long it took him to write them.</p>
+  <p style="font-family:'Cormorant Garamond',serif; font-style:italic; color: rgba(250,247,242,0.5); font-size:1.1rem; margin-bottom: 2rem;">The story continues. One slow letter at a time.</p>
+  <button class="close-celebration" onclick="closeCelebration()">close this and keep reading ↓</button>
+</div>
+
+<!-- NOT YET -->
+<div id="not-yet-screen">
+  <div style="font-size:4rem; margin-bottom:1.5rem;">🥺</div>
+  <h2 class="not-yet-title">Fair enough.</h2>
+  <p class="not-yet-text">You have every right to make me wait a little longer. I know what it feels like to open your inbox and find silence where you expected a letter. I won't rush you. I'll just be here — like I should have been all along.</p>
+  <p style="font-family:'Playfair Display',serif; font-style:italic; font-size:1.8rem; color:var(--rose); margin-bottom:2rem;">"Still here. Still yours to forgive."</p>
+  <button class="back-btn" onclick="goBack()">← take me back</button>
+</div>
+
+<script>
+  // ─── CURSOR ───
+  const cursor = document.getElementById('cursor');
+  const trail = document.getElementById('cursor-trail');
+  let mx = 0, my = 0, tx = 0, ty = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.transform = `translate(${mx - 6}px, ${my - 6}px)`;
+  });
+
+  function animateTrail() {
+    tx += (mx - tx) * 0.12;
+    ty += (my - ty) * 0.12;
+    trail.style.transform = `translate(${tx - 18}px, ${ty - 18}px)`;
+    requestAnimationFrame(animateTrail);
+  }
+  animateTrail();
+
+  // Track cursor on cards for spotlight
+  document.querySelectorAll('.sorry-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const rect = card.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width * 100).toFixed(1);
+      const y = ((e.clientY - rect.top) / rect.height * 100).toFixed(1);
+      card.style.setProperty('--mx', x + '%');
+      card.style.setProperty('--my', y + '%');
+    });
+  });
+
+  // ─── STARS ───
+  const canvas = document.getElementById('stars-canvas');
+  const ctx = canvas.getContext('2d');
+  let stars = [];
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  function initStars() {
+    stars = [];
+    for (let i = 0; i < 180; i++) {
+      stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.2 + 0.2,
+        o: Math.random(),
+        s: Math.random() * 0.008 + 0.002,
+        d: Math.random() > 0.5 ? 1 : -1
+      });
+    }
+  }
+  initStars();
+
+  function drawStars() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    stars.forEach(s => {
+      s.o += s.s * s.d;
+      if (s.o >= 1 || s.o <= 0) s.d *= -1;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(250,247,242,${s.o * 0.7})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(drawStars);
+  }
+  drawStars();
+
+  // ─── INTERSECTION OBSERVER ───
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.section-label, .section-title, .letter-paper, .promise-orb, .promise-text, .promise-sub, .forgive-btn, .not-yet-btn, #forgive-title').forEach(el => observer.observe(el));
+
+  // Staggered cards
+  const cardObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const delay = parseInt(entry.target.dataset.delay) || 0;
+        setTimeout(() => entry.target.classList.add('visible'), delay);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.sorry-card').forEach(el => cardObs.observe(el));
+
+  // ─── ENVELOPE ───
+  let envelopeOpened = false;
+  function openEnvelope() {
+    if (envelopeOpened) return;
+    envelopeOpened = true;
+    document.getElementById('envelope').classList.add('opened');
+    document.getElementById('open-hint').classList.add('hidden');
+    spawnPetals(8);
+    setTimeout(() => {
+      document.getElementById('letter-section').scrollIntoView({ behavior: 'smooth' });
+    }, 1800);
+  }
+
+  // ─── PETALS ───
+  function spawnPetals(count = 18) {
+    const petals = ['🌸','✨','🌷','💫','🌺','⭐','🌼'];
+    for (let i = 0; i < count; i++) {
+      setTimeout(() => {
+        const el = document.createElement('div');
+        el.className = 'petal';
+        el.textContent = petals[Math.floor(Math.random() * petals.length)];
+        el.style.left = (Math.random() * 100) + 'vw';
+        el.style.top = '-30px';
+        el.style.fontSize = (Math.random() * 16 + 10) + 'px';
+        el.style.animationDuration = (Math.random() * 3 + 3) + 's';
+        el.style.animationDelay = (Math.random() * 0.5) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 7000);
+      }, i * 80);
+    }
+  }
+
+  // ─── CELEBRATE ───
+  function celebrate() {
+    document.getElementById('celebration').classList.add('active');
+    spawnPetals(30);
+    // burst more petals over time
+    setTimeout(() => spawnPetals(20), 800);
+    setTimeout(() => spawnPetals(15), 1800);
+  }
+
+  function closeCelebration() {
+    document.getElementById('celebration').classList.remove('active');
+  }
+
+  function notYet() {
+    document.getElementById('not-yet-screen').classList.add('active');
+  }
+
+  function goBack() {
+    document.getElementById('not-yet-screen').classList.remove('active');
+  }
+
+  // ─── OBSERVE ENVELOPE LABEL ───
+  const envObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.3 });
+  envObs.observe(document.getElementById('envelope-label'));
+</script>
+</body>
+</html>
